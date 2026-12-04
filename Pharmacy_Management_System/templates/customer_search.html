@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Medicines</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+            overflow-x: auto;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: #999999;
+            cursor: not-allowed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        .message {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin: 15px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>SEARCH MEDICINES</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/customer/search">
+
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Enter medicine name"
+                required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        {% if medicines is not none %}
+
+            {% if medicines %}
+
+            <table>
+
+                <tr>
+                    <th>Medicine ID</th>
+                    <th>Medicine Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Available Quantity</th>
+                    <th>Expiry Date</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for medicine in medicines %}
+
+                <tr>
+                    <td>{{ medicine[0] }}</td>
+                    <td>{{ medicine[1] }}</td>
+                    <td>{{ medicine[2] }}</td>
+                    <td>₹{{ "%.2f"|format(medicine[3]) }}</td>
+                    <td>{{ medicine[4] }}</td>
+                    <td>{{ medicine[5] }}</td>
+
+                    <td>
+
+                        {% if medicine[4] > 0 %}
+
+                        <form method="POST" action="/customer/add-to-cart">
+
+                            <input
+                                type="hidden"
+                                name="medicine_id"
+                                value="{{ medicine[0] }}"
+                            >
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="1"
+                                min="1"
+                                max="{{ medicine[4] }}"
+                                required
+                            >
+
+                            <br><br>
+
+                            <button type="submit">Add to Cart</button>
+
+                        </form>
+
+                        {% else %}
+
+                            <button disabled>Out of Stock</button>
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            {% else %}
+
+                <p class="message">No matching medicines found.</p>
+
+            {% endif %}
+
+        {% endif %}
+
+        <br>
+
+        <a href="/customer/dashboard">Back to Dashboard</a>
+
+        <a href="/customer/cart">View Cart</a>
+
+    </div>
+
+</body>
+</html>

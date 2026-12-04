@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        h2 {
+            color: #007bff;
+        }
+
+        h3 {
+            color: #333333;
+        }
+
+        .button {
+            display: block;
+            background-color: #007bff;
+            color: white;
+            padding: 14px;
+            margin: 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        .logout {
+            background-color: #dc3545;
+        }
+
+        .logout:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>CUSTOMER DASHBOARD</h2>
+
+        <h3>Welcome, {{ customer_name }}!</h3>
+
+        <p>Choose an option below to continue.</p>
+
+        <a class="button" href="/customer/medicines">
+            1. View Medicines
+        </a>
+
+        <a class="button" href="/customer/search">
+            2. Search Medicines
+        </a>
+
+        <a class="button" href="/customer/medicines">
+            3. Add to Cart
+        </a>
+
+        <a class="button" href="/customer/cart">
+            4. View Cart / Remove from Cart
+        </a>
+
+        <a class="button logout" href="/customer/logout">
+            5. Logout
+        </a>
+
+    </div>
+
+</body>
+</html>

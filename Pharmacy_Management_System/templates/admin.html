@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #176b57;
+        }
+
+        input, button {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 15px auto;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #176b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>ADMIN LOGIN</h1>
+        <form method="POST" action="/admin">
+
+    <input type="text"
+           name="username"
+           placeholder="Username"
+           required>
+
+    <input type="password"
+           name="password"
+           placeholder="Password"
+           required>
+
+    <button type="submit">Login</button>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+</form>
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

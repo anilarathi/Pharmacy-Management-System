@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #1f3b57;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        .remove {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .order {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 15px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #176b57;
+        }
+
+        .message {
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>MY SHOPPING CART</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% if cart_items %}
+
+        <table>
+
+            <tr>
+                <th>Medicine ID</th>
+                <th>Medicine Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in cart_items %}
+
+            <tr>
+                <td>{{ item.medicine_id }}</td>
+                <td>{{ item.medicine_name }}</td>
+                <td>₹{{ "%.2f"|format(item.price) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ "%.2f"|format(item.subtotal) }}</td>
+
+                <td>
+                    <form method="POST" action="/customer/remove-from-cart">
+
+                        <input
+                            type="hidden"
+                            name="medicine_id"
+                            value="{{ item.medicine_id }}"
+                        >
+
+                        <button class="remove" type="submit">
+                            Remove
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <p class="total">
+            Grand Total: ₹{{ "%.2f"|format(grand_total) }}
+        </p>
+
+        <form method="POST"
+              action="/customer/place-order"
+              onsubmit="return confirm('Are you sure you want to place this order?');">
+
+            <button class="order" type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+        {% else %}
+
+            <h3>Your cart is empty.</h3>
+
+            <p>Add medicines to your cart to continue.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/customer/medicines">Continue Shopping</a>
+
+        <a href="/customer/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Stock</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #2c7be5;
+        }
+
+        .message {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>MANAGE STOCK</h2>
+
+        <p>Enter the Medicine ID and the new stock quantity.</p>
+
+        <form method="POST" action="/admin/manage-stock">
+
+            <input
+                type="text"
+                name="medicine_id"
+                placeholder="Enter Medicine ID"
+                required
+            >
+
+            <input
+                type="number"
+                name="quantity"
+                placeholder="Enter New Quantity"
+                min="0"
+                required
+            >
+
+            <br>
+
+            <button type="submit">Update Stock</button>
+
+        </form>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <a href="/admin/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

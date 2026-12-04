@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expiry Alert</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        h2 {
+            color: #e67e00;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        .expired {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .today {
+            color: #e67e00;
+            font-weight: bold;
+        }
+
+        .upcoming {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #2c7be5;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>MEDICINE EXPIRY ALERT</h2>
+
+        <p>Expired medicines and medicines expiring within the next 30 days.</p>
+
+        {% if medicines %}
+
+        <table>
+            <tr>
+                <th>Medicine ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for medicine in medicines %}
+            <tr>
+                <td>{{ medicine[0] }}</td>
+                <td>{{ medicine[1] }}</td>
+                <td>{{ medicine[2] }}</td>
+                <td>{{ medicine[3] }}</td>
+                <td>{{ medicine[4] }}</td>
+                <td>{{ medicine[5] }}</td>
+
+                <td>
+                    {% if medicine[5] < today %}
+                        <span class="expired">Expired</span>
+                    {% elif medicine[5] == today %}
+                        <span class="today">Expires Today</span>
+                    {% else %}
+                        <span class="upcoming">Expiring Soon</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No expired or upcoming expiry medicines found.</p>
+
+        {% endif %}
+
+        <a href="/admin/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

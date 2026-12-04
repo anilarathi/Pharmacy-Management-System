@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #cccccc;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #176b57;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 3px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .confirm {
+            background-color: #007bff;
+        }
+
+        .complete {
+            background-color: #28a745;
+        }
+
+        .cancel {
+            background-color: #dc3545;
+        }
+
+        .message {
+            color: #176b57;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>CUSTOMER ORDERS</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% if orders %}
+
+        <table>
+
+            <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Medicine ID</th>
+                <th>Medicine Name</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for order in orders %}
+
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }}</td>
+                <td>{{ order[4] }}</td>
+                <td>₹{{ "%.2f"|format(order[5]) }}</td>
+                <td>{{ order[6] }}</td>
+                <td class="status">{{ order[7] }}</td>
+
+                <td>
+
+                    {% if order[7] == "Pending" %}
+
+                    <form method="POST" action="/admin/update-order-status">
+                        <input type="hidden" name="order_id" value="{{ order[0] }}">
+                        <input type="hidden" name="status" value="Confirmed">
+
+                        <button class="confirm" type="submit">
+                            Confirm
+                        </button>
+                    </form>
+
+                    {% elif order[7] == "Confirmed" %}
+
+                    <form method="POST" action="/admin/update-order-status">
+                        <input type="hidden" name="order_id" value="{{ order[0] }}">
+                        <input type="hidden" name="status" value="Completed">
+
+                        <button class="complete" type="submit">
+                            Complete
+                        </button>
+                    </form>
+
+                    {% endif %}
+
+                    {% if order[7] == "Pending" or order[7] == "Confirmed" %}
+
+                    <form method="POST"
+                          action="/admin/update-order-status"
+                          onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                        <input type="hidden" name="order_id" value="{{ order[0] }}">
+                        <input type="hidden" name="status" value="Cancelled">
+
+                        <button class="cancel" type="submit">
+                            Cancel
+                        </button>
+                    </form>
+
+                    {% endif %}
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <h3>No customer orders found.</h3>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/admin/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

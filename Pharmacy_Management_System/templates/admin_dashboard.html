@@ -1,0 +1,76 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+        }
+
+        h1 {
+            color: #176b57;
+            margin-top: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        a {
+            display: block;
+            padding: 15px;
+            margin: 15px;
+            background: #176b57;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #104c3e;
+        }
+
+        .logout {
+            background: #dc3545;
+        }
+
+        .logout:hover {
+            background: #a71d2a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ADMIN DASHBOARD</h1>
+
+    <div class="container">
+
+        <a href="/admin/add-medicine">Add Medicine</a>
+        <a href="/admin/view-medicines">View Medicines</a>
+        <a href="/admin/search-medicine">Search Medicine</a>
+        <a href="/admin/update-medicine">Update Medicine</a>
+        <a href="/admin/delete-medicine">Delete Medicine</a>
+        <a href="/admin/manage-stock">Manage Stock</a>
+        <a href="/admin/low-stock">Low Stock Alert</a>
+        <a href="/admin/expiry-alert">Expiry Alert</a>
+        <a href="/admin/customer-orders">View Customer Orders</a>
+        <a href="/admin/sales-report">Sales Report</a>
+
+        <a href="/admin/logout" class="logout">Admin Logout</a>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
+```
